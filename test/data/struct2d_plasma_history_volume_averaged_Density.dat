@@ -1,0 +1,21 @@
+#   - column 1: 't' [s]
+# *columns [2:9]: data set 'volume averaged Density' [m^-3] (size=8)
+#   - column 2: 'volume averaged Density' [m^-3] [component e]
+#   - column 3: 'volume averaged Density' [m^-3] [component He*]
+#   - column 4: 'volume averaged Density' [m^-3] [component He+]
+#   - column 5: 'volume averaged Density' [m^-3] [component He2+]
+#   - column 6: 'volume averaged Density' [m^-3] [component He2]
+#   - column 7: 'volume averaged Density' [m^-3] [component N2+]
+#   - column 8: 'volume averaged Density' [m^-3] [component He]
+#   - column 9: 'volume averaged Density' [m^-3] [component N2]
+#legend "t"	"e"	"He*"	"He+"	"He2+"	"He2"	"N2+"	"He"	"N2"
+#units s	m^-3	m^-3	m^-3	m^-3	m^-3	m^-3	m^-3	m^-3
+0	1.38434e+15	1.25849e+15	6.29244e+13	6.29244e+13	5.03395e+14	1.25849e+15	2.41191e+25	2.41432e+22
+1e-12	1.38434e+15	1.25849e+15	6.29204e+13	6.29263e+13	5.03397e+14	1.25849e+15	2.41191e+25	2.41432e+22
+1.34872e-11	1.38435e+15	1.25847e+15	6.287e+13	6.29497e+13	5.03421e+14	1.25853e+15	2.41191e+25	2.41432e+22
+4.45447e-11	1.38437e+15	1.25842e+15	6.27448e+13	6.30077e+13	5.0348e+14	1.25864e+15	2.41191e+25	2.41432e+22
+1.251e-10	1.38443e+15	1.25829e+15	6.24213e+13	6.31565e+13	5.03634e+14	1.25892e+15	2.41191e+25	2.41432e+22
+3.34039e-10	1.38469e+15	1.25808e+15	6.15912e+13	6.35326e+13	5.04034e+14	1.25962e+15	2.41191e+25	2.41432e+22
+8.27683e-10	1.38551e+15	1.25785e+15	5.96775e+13	6.43671e+13	5.04989e+14	1.26125e+15	2.41191e+25	2.41432e+22
+1.6219e-09	1.38695e+15	1.25693e+15	5.67188e+13	6.55582e+13	5.06552e+14	1.26387e+15	2.41191e+25	2.41432e+22
+2.69252e-09	1.38893e+15	1.25526e+15	5.29619e+13	6.68917e+13	5.08702e+14	1.26751e+15	2.41191e+25	2.41432e+22

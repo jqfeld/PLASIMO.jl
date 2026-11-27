@@ -1,0 +1,81 @@
+# time = 0
+*** Status of this calculation ***
+Ready to proceed: 1
+Finished:	 0
+FPU status (after iteration):  OK
+FPU status (after handling):   OK
+Current Timestep   : 0
+Current time[s]  : 0
+Time in block[s] : 0
+Timestep size[s] : 1e-10
+Iteration: 0
+Residue:   42
+
+dt_max epsilon = 0 s
+dt_max e = 0 s
+dt_max He+ = 0 s
+Epsilon  = 2 eV
+ElectronEnergy = 1e+14 eV/m^3
+n e = 5e+13 m^-3
+n He+ = 5e+13 m^-3
+E_N = 2.82015e-20 V*m^2
+V(Cathode) = -300 V
+V(Anode) = 0 V
+I(Cathode) = 0.000606843 A
+I(Anode) = -0.000606701 A
+P = 0.31845 W
+
+# time = 1e-09
+*** Status of this calculation ***
+Ready to proceed: 1
+Finished:	 0
+FPU status (after iteration):  OK
+FPU status (after handling):   OK
+Current Timestep   : 20
+Current time[s]  : 1e-09
+Time in block[s] : 1e-09
+Timestep size[s] : 5.86258e-11
+Iteration: 20
+Residue:   0
+
+dt_max epsilon = 8.20384e-11 s
+dt_max e = 2.57515e-10 s
+dt_max He+ = 2.50858e-08 s
+Epsilon  = 2.19806 eV
+ElectronEnergy = 1.10078e+14 eV/m^3
+n e = 4.98138e+13 m^-3
+n He+ = 4.99993e+13 m^-3
+E_N = 2.81403e-20 V*m^2
+V(Cathode) = -300 V
+V(Anode) = 0 V
+I(Cathode) = 0.000819189 A
+I(Anode) = -0.000988276 A
+P = 0.292337 W
+
+# time = 2e-09
+*** Status of this calculation ***
+Ready to proceed: 1
+Finished:	 1
+FPU status (after iteration):  OK
+FPU status (after handling):   OK
+Current Timestep   : 46
+Current time[s]  : 2e-09
+Time in block[s] : 1e-09
+Timestep size[s] : 1.65294e-11
+Iteration: 46
+Residue:   0
+
+dt_max epsilon = 1.68235e-10 s
+dt_max e = 3.51322e-10 s
+dt_max He+ = 3.74158e-08 s
+Epsilon  = 2.40649 eV
+ElectronEnergy = 1.19535e+14 eV/m^3
+n e = 4.96266e+13 m^-3
+n He+ = 4.99987e+13 m^-3
+E_N = 2.80706e-20 V*m^2
+V(Cathode) = -300 V
+V(Anode) = 0 V
+I(Cathode) = -0.00753143 A
+I(Anode) = -0.0093347 A
+P = 0.28261 W
+

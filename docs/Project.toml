@@ -1,0 +1,10 @@
+[deps]
+CairoMakie = "13f3f980-e62b-5c42-98c6-ff1f3baf88f0"
+Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
+PLASIMO = "92f5d88a-8ada-4acf-978c-376fcdc77374"
+
+[sources]
+PLASIMO = {path = ".."}
+
+[compat]
+Documenter = "1"

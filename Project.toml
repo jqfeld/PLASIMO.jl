@@ -1,0 +1,31 @@
+name = "PLASIMO"
+uuid = "92f5d88a-8ada-4acf-978c-376fcdc77374"
+version = "0.1.0"
+authors = ["Jan Kuhfeld <jqfeld@gmail.com>"]
+
+[deps]
+Mmap = "a63ad114-7e13-5084-954f-fe012c677804"
+NearestNeighbors = "b8a86587-4115-5ab1-83bc-aa920d37bbce"
+
+[weakdeps]
+HDF5 = "f67ccb44-e63f-5c2f-98bd-6dc0ccc4ba2f"
+Makie = "ee78f7c6-11fb-53f2-987a-cfe4a2b5a57a"
+
+[extensions]
+PLASIMOHDF5Ext = "HDF5"
+PLASIMOMakieExt = "Makie"
+
+[compat]
+HDF5 = "0.17"
+Makie = "0.24"
+Mmap = "<0.0.1, 1"
+NearestNeighbors = "0.4"
+julia = "1.10"
+
+[extras]
+HDF5 = "f67ccb44-e63f-5c2f-98bd-6dc0ccc4ba2f"
+Makie = "ee78f7c6-11fb-53f2-987a-cfe4a2b5a57a"
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[targets]
+test = ["Test", "Makie", "HDF5"]

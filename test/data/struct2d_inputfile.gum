@@ -1,0 +1,574 @@
+InitViews	{
+	ViewList	{
+		Context	wx
+		Viewer	"Discharge Region/Mixture/Species/N2+"	"N2+ density"	""	""
+		Viewer	"Discharge Region/Mixture/Species/e"	"e density"	""	""
+	}
+}
+_MatrixSolver	{
+	Type	SuperLUSolver
+	Ordering	minA'*A
+}
+MatrixSolver	{
+	Type	BiCGstabSolver
+	MaximumIterations	1000
+	SolverTolerance	1e-8
+	Preconditioner	{
+		Type	ILUT
+		Interval	20
+		DropTolerance	1e-4
+	}
+}
+MainIterConfig	{
+	MaximumIterations	0
+	LogInterval	10
+	ConvergenceLogInterval	0
+	Accuracy	0
+	Directory	$(PLASIMO_OUTPUT_DIR)/data/
+	Prefix	needle
+	TimeSchedule	{
+		ScheduleBlock	{
+			BlockDuration	3e-9*s
+			InitialTimeStep	1*ps
+			dt_min	1*ps
+			dt_max	10*ns
+			MaximumRelativeChange	0.05
+			dt_log	1e-9*s
+			TimeStepReductionFactor	1
+			NumberOfStartingSteps	1
+		}
+	}
+}
+EM	{
+	Type	DriftDiffusion
+	RegionId	em-region
+	EMScheduleBlock	{
+		Potential	{
+			Type	Capacitive
+			Voffset	-122*V
+			Amplitude	330*V
+			Frequency	13.6*MHz
+			Phase	0.0*rad
+			Capacitance	2*pF
+			ApplyAt	Powered
+		}
+		_Potential	{
+			Type	Sinusoidal
+			Voffset	0*V
+			Amplitude	330*V
+			Frequency	13.6*MHz
+			Phase	0.0*rad
+			ApplyAt	Powered
+		}
+		Potential	{
+			Type	Constant
+			V0	0*V
+			ApplyAt	Substrate
+		}
+	}
+}
+Grid	{
+	Geometry	{
+		Type	Cells
+		Stretch	{
+			Type	Polynomial
+			Point	0.5	3
+		}
+		Stretch	{
+			Type	Polynomial
+			Point	0.01	5
+			Point	0.99	3
+		}
+		Material	{
+			Id	0
+			Property	Type	DischargeGas
+			Name	Discharge
+		}
+		Material	{
+			Id	1
+			Property	Type	Electrode
+			Name	Powered
+		}
+		Material	{
+			Id	2
+			Property	Type	Dielectric
+			Name	Perspex
+			Property	Eps_r	6.0
+		}
+		Material	{
+			Id	3
+			Property	Type	Electrode
+			Name	Substrate
+		}
+		Material	{
+			Id	4
+			Property	Type	Boundary
+			Name	Boundary
+		}
+		CellMatrix	{
+			444444444443
+			422222222223
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			420000000003
+			411111000003
+			444444444443
+		}
+		Region	{
+			Name	em-region
+			Involves	Discharge
+			Involves	Perspex
+		}
+		Region	{
+			Name	plasma
+			Involves	Discharge
+		}
+		BaseRefinementPower	"3 0"
+		RefinementPower	0
+	}
+	Type	cylindrical
+	Name	needle
+	z_min	0*m
+	z_max	0.0055*m
+	r_min	0*m
+	r_max	0.0051*m
+}
+DataSchedule	{
+}
+PlasmaRegion	{
+	Type	DriftDiffusion
+	RegionId	plasma
+	HistoryData	{
+		Type	VolumeAveraged
+		Data	Density
+		OutputFile	Density
+	}
+	KineticModel	{
+		Type	None
+	}
+	TransportModel	{
+		Type	DriftDiffusion
+	}
+	LocalField	No
+	InitialElectronEnergy	2.0*eV
+	Pressure	1*bar
+	GasTemperature	{
+		Type	Fixed
+		TemperatureFunction	{
+			Tg	300*K
+		}
+	}
+	InitialDensities	{
+		Values	{
+			Species	He+	0.5e17*exp(-((r_min-r/2)^2/(2*(r_max/30)^2)+(z-z_max/2)^2/(2*(z_max/20)^2)))*m^-3
+			Species	He2+	0.5e17*exp(-((r_min-r/2)^2/(2*(r_max/30)^2)+(z-z_max/2)^2/(2*(z_max/20)^2)))*m^-3
+			Species	He2	4e17*exp(-((r_min-r/2)^2/(2*(r_max/30)^2)+(z-z_max/2)^2/(2*(z_max/20)^2)))*m^-3
+		}
+		Default	1e18*exp(-((r_min-r/2)^2/(2*(r_max/30)^2)+(z-z_max/2)^2/(2*(z_max/20)^2)))*m^-3
+		EnforceInitialNeutrality	e
+	}
+	EEDF	{
+		Type	BOLSIG+
+		SaveResults	Yes
+		Physics	{
+			Range	{
+				Type	QuadraticE/N
+				Parameters	0*Td	1000*Td	50
+			}
+			CoulombCollisions	No
+		}
+		Numerics	{
+			EnergyIntervals	100
+			GridType	Automatic
+			Precision	0.1e-9
+			Convergence	0.1e-4
+			MaxIterations	2000
+		}
+		UpdateInterval	{
+			TableUpdates	None
+		}
+	}
+	# included from file '$(PLASIMO_INPUTDATA_DIR)/plplugins/drift_diffusion/input/data/he_n2_brok2005.gin':
+	Mixture	{
+		Type	DriftDiffusion
+		GasList	{
+			Gas	{
+				Name	He
+				PressFrac	0.999
+				State	{
+					Type	Atom
+					Weight	1
+					Energy	0*eV
+				}
+			}
+			Gas	{
+				Name	N2
+				PressFrac	0.001
+				State	{
+					Type	NASA9
+					Weight	1
+					Energy	0*eV
+					File	$(PLASIMO_INPUTDATA_DIR)/input/mixture/thermodynamics/N2.txt
+				}
+			}
+		}
+		SpeciesList	{
+			Species	{
+				Name	e
+				State	{
+					Type	Atom
+					Weight	2
+					Energy	0*eV
+				}
+				DiffusionCoefficient	{
+					Type	Einstein
+				}
+				Mobility	{
+					Type	FromEEDF
+				}
+			}
+			Species	{
+				Name	He*
+				State	{
+					Type	Atom
+					Weight	1
+					Energy	20.215*eV
+				}
+				DiffusionCoefficient	{
+					Type	Constant_DN
+					DN	450.0*cm^2*s^-1*Torr/(`kB*300*K)
+					Annotation	"Handbook of Physical Quantities"
+				}
+			}
+			Species	{
+				Name	He+
+				State	{
+					Type	Atom
+					Weight	2
+					Energy	24.58*eV
+				}
+				DiffusionCoefficient	{
+					Type	Einstein
+				}
+				Mobility	{
+					Type	muN(E/N)
+					File	$(PLASIMO_INPUTDATA_DIR)/plplugins/drift_diffusion/input/data/mobility_ions/mobility_HeinHe.lut
+					Annotation	"He+ - He. H.W.  Ellis et al., Atomic Data & Nucl Data Tab, 17,177 (1976) * M. McFarland et al., J. of Chem. Phys. vol. 59, no. 12 (1973), pp. 6610 E/P(V/cm/Torr)=0.32181*E/n(Td), mu.p=834.6755*mu0 E/n (Td)   mu0 (cm2/V/s). 0: McFarland, > 1000: Extrapolation 1/sqrt(E/p)"
+				}
+			}
+			Species	{
+				Name	He2+
+				State	{
+					Type	Atom
+					Weight	2
+					Energy	23.03*eV
+				}
+				DiffusionCoefficient	{
+					Type	Einstein
+				}
+				Mobility	{
+					Type	muN(E/N)
+					File	$(PLASIMO_INPUTDATA_DIR)/plplugins/drift_diffusion/input/data/mobility_ions/mobility_He2ion_in_He.lut
+					Annotation	"He2+ - He. H.W.  Ellis et al., Atomic Data & Nucl Data Tab, 17,177 (1976) and M. McFarland et al., J. of Chem. Phys. vol. 59, no. 12 (1973), pp. 6610 E/n (Td) mu0 (cm2/V/s)  mu0=mu*(p/760)(273.16/T) 0,31-93: McFarland > Extrapolation 1/sqrt(E/p)"
+				}
+			}
+			Species	{
+				Name	He2
+				State	{
+					Type	Atom
+					Weight	2
+					Energy	0.0*eV
+				}
+				DiffusionCoefficient	{
+					Type	Constant_DN
+					DN	450.0*cm^2*s^-1*Torr/(`kB*300*K)
+				}
+			}
+			Species	{
+				Name	N2+
+				State	{
+					Type	NASA9
+					Weight	2
+					Energy	15.58*eV
+					File	$(PLASIMO_INPUTDATA_DIR)/input/mixture/thermodynamics/N2+.txt
+				}
+				DiffusionCoefficient	{
+					Type	Einstein
+				}
+				Mobility	{
+					Type	muN(E/N)
+					File	$(PLASIMO_INPUTDATA_DIR)/plplugins/drift_diffusion/input/data/mobility_ions/mobility_N2inHe.lut
+				}
+			}
+		}
+		ElasticEnergyTransfer	{
+			Type	List
+			Process	{
+				Type	FromEEDF
+				Target	He
+				CrossSection	{
+					Type	LXCat
+					File	$(PLASIMO_INPUTDATA_DIR)/plplugins/drift_diffusion/input/data/cs/cross_sec_Phelps.dat
+					CollisionType	Effective
+					Target	He
+				}
+			}
+		}
+		ReactionList	{
+			Type	List
+			Reaction	{
+				Name	"e + He -> e + He*"
+				Format	"e + He -> e + He*"
+				RateCoefficient	{
+					Type	FromCrossSection
+					CrossSection	{
+						Type	LXCat
+						File	$(PLASIMO_INPUTDATA_DIR)/plplugins/drift_diffusion/input/data/cs/cross_sec_Phelps.dat
+						CollisionType	Excitation
+						Target	"He -> He*(19.8eV)"
+					}
+				}
+			}
+			Reaction	{
+				Name	"e + He* -> e + e + He+"
+				Format	"e + He* -> e + e + He+"
+				RateCoefficient	{
+					Type	FromCrossSection
+					CrossSection	{
+						Type	LXCat
+						File	$(PLASIMO_INPUTDATA_DIR)/plplugins/drift_diffusion/input/data/cs/he-cu.dat
+						CollisionType	Ionization
+						Target	Hem
+					}
+				}
+			}
+			Reaction	{
+				Name	"e + He -> e + e + He+"
+				Format	"e + He -> e + e + He+"
+				RateCoefficient	{
+					Type	FromCrossSection
+					CrossSection	{
+						Type	LXCat
+						File	$(PLASIMO_INPUTDATA_DIR)/plplugins/drift_diffusion/input/data/cs/cross_sec_Phelps.dat
+						CollisionType	Ionization
+						Target	"He -> He^+"
+					}
+				}
+			}
+			Reaction	{
+				Name	"He* + He + He -> He2 + He"
+				Format	"He* + He + He -> He2 + He"
+				RateCoefficient	{
+					Type	Constant
+					K	2.0e-34*cm^6*s^-1
+					Annotation	"Yu.B.Golubovskii, JPD (36) 2003 p39-49"
+				}
+			}
+			Reaction	{
+				Name	"He+ + He + He -> He2+ + He"
+				Format	"He+ + He + He -> He2+ + He"
+				RateCoefficient	{
+					Type	Constant
+					K	1.1e-31*cm^6*s^-1
+					Annotation	"Yu.B.Golubovskii, JPD (36) 2003 p39-49"
+				}
+			}
+			Reaction	{
+				Name	"He2 + M -> He + He + M"
+				Format	"He2 -> He + He"
+				RateCoefficient	{
+					Type	Constant
+					K	1.0e+4*s^-1
+					Annotation	"Yu.B.Golubovskii, JPD (36) 2003 p39-49"
+				}
+			}
+			Reaction	{
+				Name	"He* + He* -> He2+ + e"
+				Format	"He* + He* -> He2+ + e"
+				RateCoefficient	{
+					Type	Constant
+					K	1.5e-9*cm^3*s^-1
+					Annotation	"Yu.B.Golubovskii, JPD (36) 2003 p39-49"
+				}
+			}
+			Reaction	{
+				Name	"He2 + He2 -> He2+ + He + He + e"
+				Format	"He2 + He2 -> He2+ + He + He + e"
+				RateCoefficient	{
+					Type	Constant
+					K	1.5e-9*cm^3*s^-1
+					Annotation	"Yu.B.Golubovskii, JPD (36) 2003 p39-49"
+				}
+			}
+			Reaction	{
+				Name	"e + He2+ -> He* + He"
+				Format	"e + He2+ -> He* + He"
+				RateCoefficient	{
+					Type	K(eps)
+					File	$(PLASIMO_INPUTDATA_DIR)/plplugins/drift_diffusion/input/data/He2-dissrecombination.lut
+					Annotation	"Yu.B.Golubovskii, JPD (36) 2003 p39-49, assume gas temp 0.026 eV"
+				}
+			}
+			Reaction	{
+				Name	"He* + N2 -> He + N2+ + e"
+				Format	"He* + N2 -> He + N2+ + e"
+				RateCoefficient	{
+					Type	Constant
+					K	5.0e-11*cm^3*s^-1
+					Annotation	"Yu.B.Golubovskii, JPD (36) 2003 p39-49"
+				}
+			}
+			Reaction	{
+				Name	"He2 + N2 -> He + He + N2+ + e"
+				Format	"He2 + N2 -> He + He + N2+ + e"
+				RateCoefficient	{
+					Type	Constant
+					K	3.0e-11*cm^3*s^-1
+					Annotation	"Yu.B.Golubovskii, JPD (36) 2003 p39-49"
+				}
+			}
+			Reaction	{
+				Name	"He2+ + N2 -> He2 + N2+"
+				Format	"He2+ + N2 -> He2 + N2+"
+				RateCoefficient	{
+					Type	Constant
+					K	1.4e-9*cm^3*s^-1
+					Annotation	"Yu.B.Golubovskii, JPD (36) 2003 p39-49"
+				}
+			}
+			Reaction	{
+				Name	"e + N2+ -> 2N -> N2"
+				Format	"e + N2+ -> N2"
+				RateCoefficient	{
+					Type	K(eps)
+					File	$(PLASIMO_INPUTDATA_DIR)/plplugins/drift_diffusion/input/data/N2-dissrecombination.lut
+					Annotation	"Yu.B.Golubovskii, JPD (36) 2003 p39-49, assume gas temp 0.026 eV"
+				}
+			}
+		}
+		CrossSections	{
+		}
+	}
+	WallProcessList	{
+		WallProcess	{
+			Type	SecondaryEmission
+			Projectile	He*
+			ApplyAt	Powered
+			ApplyAt	Substrate
+			SecondaryEmissionCoefficient	0.17
+			SecondaryEmissionEnergy	1.0*eV
+		}
+		WallProcess	{
+			Type	SecondaryEmission
+			Projectile	He+
+			ApplyAt	Powered
+			ApplyAt	Substrate
+			SecondaryEmissionCoefficient	0.17
+			SecondaryEmissionEnergy	8.0*eV
+		}
+		WallProcess	{
+			Type	SecondaryEmission
+			Projectile	He2+
+			ApplyAt	Powered
+			ApplyAt	Substrate
+			SecondaryEmissionCoefficient	0.10
+			SecondaryEmissionEnergy	8.0*eV
+		}
+		WallProcess	{
+			Type	SecondaryEmission
+			Projectile	N2+
+			ApplyAt	Powered
+			ApplyAt	Substrate
+			SecondaryEmissionCoefficient	0.04
+			SecondaryEmissionEnergy	3.0*eV
+		}
+	}
+}
+Type	DriftDiffusion-2D
+Author	"D. Mihailova; based on the original model of W.J.M. Brok;"
+Version	$Id$
+Annotation	"A 2D model of plasma needle used for biomedical applications such as localized
+disinfection of biological tissues. It is a small atmospheric, non-thermal,
+radio-frequency plasma, generated at the tip of a metal wire. The operating gas
+is He with 0.1% admixture of N2 at total constant pressure of 10^5 Pa. More information
+can be found in https://plasimo.phys.tue.nl/applications/biomedical/plasma-needle.php
+and the references therein.
+Simulations done with this model were published as J. Appl. Phys., 98(1):013302, 2005.
+Note that it takes many many RF-cycles before the bias voltage across the matching
+network capacitor reaches a steady state."

@@ -1,0 +1,140 @@
+# time = 0
+*** Status of this calculation ***
+Ready to proceed: 1
+Finished:	 0
+FPU status (after iteration):  OK
+FPU status (after handling):   OK
+Current Timestep   : 0
+Current time[s]  : 0
+Time in block[s] : 0
+Timestep size[s] : 1e-12
+Iteration: 0
+Residue:   42
+
+dt_max epsilon = 0 s
+dt_max e = 0 s
+dt_max He* = 0 s
+dt_max He+ = 0 s
+dt_max He2+ = 0 s
+dt_max He2 = 0 s
+dt_max N2+ = 0 s
+Epsilon  = 0.709319 eV
+ElectronEnergy = 2.76867e+15 eV/m^3
+n e = 1.38434e+15 m^-3
+n He* = 1.25849e+15 m^-3
+n He+ = 6.29244e+13 m^-3
+n He2+ = 6.29244e+13 m^-3
+n He2 = 5.03395e+14 m^-3
+n N2+ = 1.25849e+15 m^-3
+E_N = 4.03172e-22 V*m^2
+V(Powered) = -122 V
+V(Substrate) = 0 V
+I(Powered) = 0.00182893 A
+I(Substrate) = -3.13826e-24 A
+P = 0.123238 W
+
+# time = 1.02371e-09
+*** Status of this calculation ***
+Ready to proceed: 1
+Finished:	 0
+FPU status (after iteration):  OK
+FPU status (after handling):   OK
+Current Timestep   : 54
+Current time[s]  : 1.02371e-09
+Time in block[s] : 1.02371e-09
+Timestep size[s] : 6.72013e-11
+Iteration: 54
+Residue:   0
+
+dt_max epsilon = 6.72013e-11 s
+dt_max e = 1.09967e-10 s
+dt_max He* = 1.187e-09 s
+dt_max He+ = 6.39502e-10 s
+dt_max He2+ = 2.14231e-09 s
+dt_max He2 = 1.31261e-08 s
+dt_max N2+ = 1.25999e-09 s
+Epsilon  = 0.605559 eV
+ElectronEnergy = 2.45868e+15 eV/m^3
+n e = 1.38586e+15 m^-3
+n He* = 1.25769e+15 m^-3
+n He+ = 5.89336e+13 m^-3
+n He2+ = 6.46779e+13 m^-3
+n He2 = 5.05372e+14 m^-3
+n N2+ = 1.2619e+15 m^-3
+E_N = 3.33829e-22 V*m^2
+V(Powered) = -93.2919 V
+V(Substrate) = 0 V
+I(Powered) = -7.09102 A
+I(Substrate) = 0.00131149 A
+P = 0.0267227 W
+
+# time = 2.02563e-09
+*** Status of this calculation ***
+Ready to proceed: 1
+Finished:	 0
+FPU status (after iteration):  OK
+FPU status (after handling):   OK
+Current Timestep   : 65
+Current time[s]  : 2.02563e-09
+Time in block[s] : 2.02563e-09
+Timestep size[s] : 1.03913e-10
+Iteration: 65
+Residue:   0
+
+dt_max epsilon = 1.03913e-10 s
+dt_max e = 3.06256e-10 s
+dt_max He* = 2.75019e-08 s
+dt_max He+ = 6.26992e-10 s
+dt_max He2+ = 2.58526e-09 s
+dt_max He2 = 1.30252e-08 s
+dt_max N2+ = 1.27328e-09 s
+Epsilon  = 0.515159 eV
+ElectronEnergy = 1.84298e+15 eV/m^3
+n e = 1.3877e+15 m^-3
+n He* = 1.25633e+15 m^-3
+n He+ = 5.52714e+13 m^-3
+n He2+ = 6.60963e+13 m^-3
+n He2 = 5.07357e+14 m^-3
+n N2+ = 1.26523e+15 m^-3
+E_N = 2.52656e-22 V*m^2
+V(Powered) = -65.3089 V
+V(Substrate) = 0 V
+I(Powered) = -3.25207 A
+I(Substrate) = 0.00151329 A
+P = 0.00698289 W
+
+# time = 3e-09
+*** Status of this calculation ***
+Ready to proceed: 1
+Finished:	 1
+FPU status (after iteration):  OK
+FPU status (after handling):   OK
+Current Timestep   : 74
+Current time[s]  : 3e-09
+Time in block[s] : 3e-09
+Timestep size[s] : 5.86144e-11
+Iteration: 74
+Residue:   0
+
+dt_max epsilon = 1.32965e-10 s
+dt_max e = 3.40429e-10 s
+dt_max He* = 2.70201e-08 s
+dt_max He+ = 6.29691e-10 s
+dt_max He2+ = 2.35157e-09 s
+dt_max He2 = 1.29142e-08 s
+dt_max N2+ = 1.24726e-09 s
+Epsilon  = 0.432925 eV
+ElectronEnergy = 1.38274e+15 eV/m^3
+n e = 1.3895e+15 m^-3
+n He* = 1.25475e+15 m^-3
+n He+ = 5.19301e+13 m^-3
+n He2+ = 6.72209e+13 m^-3
+n He2 = 5.09328e+14 m^-3
+n N2+ = 1.26859e+15 m^-3
+E_N = 1.63616e-22 V*m^2
+V(Powered) = -37.4246 V
+V(Substrate) = 0 V
+I(Powered) = -3.35746 A
+I(Substrate) = 0.00360238 A
+P = 0.00193953 W
+

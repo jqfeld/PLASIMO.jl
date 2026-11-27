@@ -1,0 +1,12 @@
+#   - column 1: 't' [s]
+# *columns [2:3]: data set 'volume averaged Density' [m^-3] (size=2)
+#   - column 2: 'volume averaged Density' [m^-3] [component e]
+#   - column 3: 'volume averaged Density' [m^-3] [component He+]
+#legend "t"	"e"	"He+"
+#units s	m^-3	m^-3
+0	5e+13	5e+13
+1e-10	4.99811e+13	4.99999e+13
+4.43739e-10	4.99169e+13	4.99997e+13
+1.01e-09	4.9812e+13	4.99993e+13
+1.18531e-09	4.97793e+13	4.99992e+13
+1.64002e-09	4.96944e+13	4.99989e+13

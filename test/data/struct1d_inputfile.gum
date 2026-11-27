@@ -1,0 +1,268 @@
+MainIterConfig	{
+	MaximumIterations	0
+	LogInterval	10
+	ConvergenceLogInterval	0
+	Accuracy	0
+	Directory	$(PLASIMO_OUTPUT_DIR)/data/
+	Prefix	1d_dbd
+	TimeSchedule	{
+		ScheduleBlock	{
+			BlockDuration	1e-6*s
+			InitialTimeStep	0.01*ns
+			dt_min	1*fs
+			dt_max	10*ns
+			NumberOfStartingSteps	1
+			dt_log	3e-7*s
+			TimeStepReductionFactor	1
+			MaximumRelativeChange	0.05
+		}
+	}
+}
+_MatrixSolver	{
+	Type	SuperLUSolver
+	Ordering	minA'*A
+}
+MatrixSolver	{
+	Type	BiCGstabSolver
+	MaximumIterations	1000
+	SolverTolerance	1e-8
+	_ExtrapolateInitialGuess	No
+	Preconditioner	{
+		Type	ILUT
+		Interval	20
+		DropTolerance	1e-4
+	}
+}
+InitViews	{
+	ViewList	{
+		Context	wx
+		Viewer	"Discharge Region/Mixture/Species/He+"	"He+ density"	""	y_max=2.5e15/m^3
+		Viewer	"Discharge Region/Mixture/Species/e"	"e density"	""	y_max=2.2e15/m^3
+		Viewer	"EM Region"	potential	""	y_min=-300*V,y_max=300*V
+		Viewer	"Discharge Region/History Data"	"volume averaged Density"	""	""
+		Viewer	"Discharge Region/History Data"	Current	""	""
+	}
+}
+Grid	{
+	Geometry	{
+		Type	Cells
+		Material	{
+			Id	0
+			Property	Type	DischargeGas
+			Name	Discharge
+		}
+		Material	{
+			Id	1
+			Property	Type	Electrode
+			Name	Cathode
+		}
+		Material	{
+			Id	2
+			Property	Type	Electrode
+			Name	Anode
+		}
+		Material	{
+			Id	3
+			Property	Type	Dielectric
+			Name	Quartz
+			Property	Eps_r	3.5
+		}
+		CellVector	{
+			13000032
+		}
+		Region	{
+			Name	plasma
+			Involves	Discharge
+		}
+		_Region	{
+			Name	em
+			Involves	Discharge
+			Involves	Quartz
+		}
+		BaseRefinementPower	7
+		RefinementPower	0
+	}
+	Type	cartesian
+	Name	1D
+	x_min	0*m
+	x_max	0.01*m
+}
+DataSchedule	{
+}
+EM	{
+	EMScheduleBlock	{
+		_Potential	{
+			Type	Constant
+			V0	-400*V
+			ApplyAt	Cathode
+		}
+		Potential	{
+			Type	Sinusoidal
+			Voffset	0*V
+			Amplitude	-300*V
+			Ramp	0*V/s
+			Frequency	30000*Hz
+			Phase	0*rad
+			ApplyAt	Cathode
+		}
+		Potential	{
+			Type	Constant
+			V0	0*V
+			ApplyAt	Anode
+		}
+	}
+	Type	DriftDiffusion
+	HistoryData	{
+		Type	Electrodes
+		Data	Current
+	}
+	RegionId	interior
+}
+PlasmaRegion	{
+	Type	DriftDiffusion
+	RegionId	plasma
+	HistoryData	{
+		Type	VolumeAveraged
+		Data	"Density e He+"
+		OutputFile	Density
+	}
+	KineticModel	{
+		Type	None
+	}
+	TransportModel	{
+		Type	DriftDiffusion
+		EffectiveIonTemperature	Yes
+	}
+	LocalField	No
+	InitialElectronEnergy	2.0*eV
+	Pressure	3*Torr
+	GasTemperature	{
+		TemperatureFunction	{
+			Tg	300*K
+		}
+		Type	Fixed
+	}
+	WallProcessList	{
+		WallProcess	{
+			Type	SecondaryEmission
+			Projectile	He+
+			ApplyAt	Quartz
+			SecondaryEmissionCoefficient	0.2
+			SecondaryEmissionEnergy	8.0*eV
+		}
+	}
+	InitialDensities	{
+		Values	{
+			Species	e	1e+09*cm^-3
+			Species	He+	0.5e8*cm^-3
+		}
+		EnforceInitialNeutrality	e
+		Default	0.5e8*cm^-3
+	}
+	EEDF	{
+		Type	BOLSIG+
+		SaveResults	Yes
+		Physics	{
+			Range	{
+				Type	QuadraticE/N
+				Parameters	0*Td	1000*Td	50
+			}
+			CoulombCollisions	No
+		}
+		Numerics	{
+			EnergyIntervals	100
+			GridType	Automatic
+			Precision	0.1e-9
+			Convergence	0.1e-4
+			MaxIterations	2000
+		}
+		UpdateInterval	{
+			TableUpdates	None
+		}
+	}
+	# included from file '$(PLASIMO_INPUTDATA_DIR)/plplugins/drift_diffusion/input/data/mixture_simplified_He.gin':
+	Mixture	{
+		Type	DriftDiffusion
+		GasList	{
+			Gas	{
+				Name	He
+				PressFrac	1.0
+				State	{
+					Type	Atom
+					Weight	1
+					Energy	0*eV
+				}
+			}
+		}
+		SpeciesList	{
+			Species	{
+				State	{
+					Type	Atom
+					Weight	2
+					Energy	0*eV
+				}
+				DiffusionCoefficient	{
+					Type	Einstein
+				}
+				Mobility	{
+					Type	FromEEDF
+				}
+				Name	e
+			}
+			Species	{
+				Name	He+
+				State	{
+					Type	Atom
+					Weight	2
+					Energy	24.58*eV
+				}
+				DiffusionCoefficient	{
+					Type	Einstein
+				}
+				Mobility	{
+					Type	muN(E/N)
+					File	$(PLASIMO_INPUTDATA_DIR)/plplugins/drift_diffusion/input/data/mobility_ions/mobility_HeinHe.lut
+					Annotation	"He+ - He. H.W.  Ellis et al., Atomic Data & Nucl Data Tab, 17,177 (1976), > 1000: Extrapolation 1/sqrt(E/N)"
+				}
+			}
+		}
+		ElasticEnergyTransfer	{
+			Type	List
+			Process	{
+				Type	FromEEDF
+				Target	He
+				CrossSection	{
+					Type	LXCat
+					File	$(PLASIMO_INPUTDATA_DIR)/plplugins/drift_diffusion/input/data/cs/cross_sec_Phelps.dat
+					CollisionType	Effective
+					Target	He
+				}
+			}
+		}
+		ReactionList	{
+			Type	List
+			Reaction	{
+				Name	"e + He -> e + e + He+"
+				Format	"e + He -> e + e + He+"
+				RateCoefficient	{
+					Type	FromCrossSection
+					CrossSection	{
+						Type	LXCat
+						File	$(PLASIMO_INPUTDATA_DIR)/plplugins/drift_diffusion/input/data/cs/cross_sec_Phelps.dat
+						CollisionType	Ionization
+						Target	"He -> He^+"
+					}
+				}
+			}
+		}
+		CrossSections	{
+		}
+	}
+}
+Type	DriftDiffusion-1D
+Author	"Diana Mihailova"
+Version	1
+Annotation	"1D model of low pressure dielectric barrier discharge. The filling gas is helium at
+pressure of 3 Torr. The electrodes are at a distance of 1 cm both covered with
+dielectrics with thickness of 1.6 mm. The sinusoidal voltage is applied with an
+amplitude of 300 V and a frequency of 30 kHz."

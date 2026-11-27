@@ -1,0 +1,8 @@
+#time report
+#legend	nr_timesteps	time	iteration	residue	time_step
+#units	1	s	1	1	s
+0 0 0 42 1e-11
+111 3.04174e-07 111 0 5.03686e-09
+226 6.05836e-07 226 0 6.31387e-09
+257 9.08069e-07 257 0 1e-08
+267 1e-06 267 0 1.93124e-09
