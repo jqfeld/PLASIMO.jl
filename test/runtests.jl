@@ -17,6 +17,23 @@ function rawrows(path, k)
     return rows
 end
 
+# Why the tests that run PLASIMO cannot be done here, or `nothing` if they can:
+# they need the executable, its runtime config and the data files of the model.
+function plasimo_missing(inputfile)
+    exe = try plasimo_exe() catch; return "no plasimo executable; set PLASIMO_DIR" end
+    e = plasimo_env()
+    config = runtimeconfig(e)
+    isfile(config) || return "found $exe, but not the runtime config $config; set PLASIMO_DIR"
+    for m in eachmatch(r"^\s*File\s+(.+?)\s*$"m, read(inputfile, String))
+        f = expandvars(strip(m[1], '"'); vars=e)
+        isfile(f) || return "found $exe, but not the input data $f; set PLASIMO_DIR"
+    end
+    return nothing
+end
+
+# PLASIMO_CONFIG may be relative to the `config` directory of the installation.
+runtimeconfig(e) = joinpath(e["PLASIMO_DIR"], "config", e["PLASIMO_CONFIG"])
+
 @testset "PLASIMO.jl" begin
 
 @testset "gum" begin
@@ -165,18 +182,24 @@ end
     @test all(haskey(e, k) for k in ("PLASIMO_DIR", "PLASIMO_INPUTDATA_DIR", "PLASIMO_CONFIG"))
     @test any(p -> startswith(p, e["PLASIMO_DIR"]), split(e["LD_LIBRARY_PATH"], ':'))
     # a PLASIMO_DIR in `env` also sets what is derived from it
+    dir = mktempdir()                                                       # an empty installation
     e = withenv("PLASIMO_INPUTDATA_DIR" => nothing, "PLASIMO_CONFIG" => nothing, "LD_LIBRARY_PATH" => nothing) do
-        plasimo_env(; env=Dict("PLASIMO_DIR" => "/opt/other"))
+        plasimo_env(; env=Dict("PLASIMO_DIR" => dir))
     end
-    @test e["PLASIMO_INPUTDATA_DIR"] == "/opt/other" && e["LD_LIBRARY_PATH"] == "/opt/other/lib"
-    @test e["PLASIMO_CONFIG"] == "/opt/other/config/runtimecnf.local"
-    @test_throws ErrorException withenv(() -> plasimo_exe("/nonexistent"), "PATH" => "")
+    @test e["PLASIMO_INPUTDATA_DIR"] == dir && e["LD_LIBRARY_PATH"] == joinpath(dir, "lib")
+    @test e["PLASIMO_CONFIG"] == joinpath(dir, "config", "runtimecnf.local")
+    @test_throws ErrorException withenv(() -> plasimo_exe(dir), "PATH" => "")
 
-    have = try plasimo_exe(); true catch; false end
-    if !have
-        @info "PLASIMO not found: skipping the runs"
+end
+
+@testset "PLASIMO runs" begin
+    inputfile = joinpath(DATA, "struct1d_inputfile.gum")
+    reason = plasimo_missing(inputfile)
+    if reason !== nothing
+        @info "Skipping the PLASIMO runs: $reason"
+        @test_skip false                                                    # shown as `Broken` in the summary
     else
-        base = readgum(joinpath(DATA, "struct1d_inputfile.gum"))
+        base = readgum(inputfile)
         base["MainIterConfig/TimeSchedule/ScheduleBlock/BlockDuration"] = "2e-7*s"
         base["MainIterConfig/TimeSchedule/ScheduleBlock/dt_log"] = "1e-7*s"
         tmp = mktempdir()
@@ -225,7 +248,9 @@ end
         @test n[0][2] > 0 && n[3][1:3] == [0, 0, 0] && n[3][4] > 0
         cfg = readgum(joinpath(tmp, "o", "data", "log3_runtimecnf"))
         @test gumvalue(cfg, "LogLevel") == "3"
-        orig = readgum(plasimo_env()["PLASIMO_CONFIG"]); orig["LogLevel"] = 3
+        e = plasimo_env()
+        orig = readgum(runtimeconfig(e)); orig["LogLevel"] = 3
+        PLASIMO._absincludes!(orig, dirname(runtimeconfig(e)), e)               # the copy is in another directory
         @test cfg == orig                                                       # only LogLevel changed
         @test_throws ArgumentError runplasimo(base; loglevel=7)
 

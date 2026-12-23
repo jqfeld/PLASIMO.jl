@@ -279,3 +279,6 @@ snapshots are appended to one file. Some details the reader handles:
 
 `julia --project -e 'using Pkg; Pkg.test()'`. The fixtures in `test/data` are
 trimmed outputs of the shipped examples, built by `test/data/make_fixtures.jl`.
+The tests that run PLASIMO itself are skipped (one `Broken` entry in the
+summary, with the reason logged) unless an installation is found; set
+`PLASIMO_DIR` to point to it.

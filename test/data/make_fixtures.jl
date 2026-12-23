@@ -7,8 +7,10 @@
 #   1d_DBD_lowpressure.gum  -> prefix struct1d
 #   3d_qtube.gum            -> prefix struct3d (3D structured, cylindrical)
 #
-# Usage: julia make_fixtures.jl <run data dir> <hist2d data dir>
-#        (run prefixes: needle, 1d_dbd, 3d-qtube in the first, hist2d in the second)
+# Usage: julia make_fixtures.jl <run data dir> <hist2d data dir> <mesh file>
+#        (run prefixes: needle, 1d_dbd, 3d-qtube in the first, hist2d in the second;
+#        the mesh is plplugins/drift_diffusion/input/plasmaneedle_grid_unstr.msh of the
+#        PLASIMO installation)
 #
 # Files are cut to their first two snapshots, and rows are thinned so the
 # fixtures stay small: structured files keep a sub-box (still a tensor grid with
@@ -17,6 +19,7 @@
 
 const SRC = ARGS[1]
 const SRC_UCC = ARGS[2]
+const SRC_MESH = ARGS[3]
 const DST = @__DIR__
 
 function trim(src, dst; keep::Function, nsnap=2)
@@ -58,5 +61,5 @@ copyrun("1d_dbd", "struct1d"; keep=(_, i) -> true,
         fields=["interior_potential", "plasma_densities", "plasma_electric_field"])
 copyrun("3d-qtube", "struct3d"; keep=(x, _) -> x[1] <= 0.02,
         fields=["em-region_potential", "plasma_densities", "plasma_electric_field"])
-cp("/opt/PLASIMO/plplugins/drift_diffusion/input/plasmaneedle_grid_unstr.msh",
+cp(SRC_MESH,
    joinpath(DST, "plasmaneedle_grid_unstr.msh"); force=true)

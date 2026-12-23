@@ -151,7 +151,7 @@ function _columns(hdr::Vector{String})
     cols = Dict{Int,ColInfo}()
     dsets = Tuple{UnitRange{Int},String,String}[]
     for l in hdr
-        if (m = match(r"^#\s*-\s*column (\d+):\s*'([^']*)'\s*(?:\[([^\]]*)\])?\s*(?:\[(?:field name|component)\s+([^\]]*)\])?", l)) !== nothing
+        if (m = match(r"^#\s*-\s*column (\d+):\s*'([^']*)'\s*(?:\[([^\]]*)\])?\s*(?:\[(?:field name|component)\s+((?:[^\[\]]|\[[^\]]*\])*)\])?", l)) !== nothing
             k = parse(Int, m[1])
             name = m[4] !== nothing ? m[4] : m[2]
             cols[k] = ColInfo(name, something(m[3], ""), false)
